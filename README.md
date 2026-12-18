@@ -21,7 +21,7 @@ Core Competencies Across the Computer Science Program
 * Communicating with Stakeholders: Through system design documentation in IT-315 (Object-Oriented Analysis and Design) and architectural walkthroughs in CS-499, I developed the ability to translate low-level implementation details—such as concurrency controls, asymptotic complexity, and relational schemas—into clear, actionable rationales tailored to project managers, clients, and technical reviewers.
 * Data Structures and Algorithms: Building on foundations from CS-260 (Data Structures and Algorithms), I analyze problems through time and space complexity trade-offs rather than relying on brute-force collection scans. Selecting appropriate structures—such as hash tables for O(1) average lookups, trees for hierarchical organization, and divide-and-conquer sorting and searching algorithms—ensures predictable system responsiveness as data volumes grow.
 * Software Engineering and Databases: Courses including CS-230 (Operating Platforms), DAD-220 (Introduction to SQL), and CS-340 (Advanced Programming Concepts) shaped my ability to design normalized relational schemas, enforce ACID transaction integrity, and apply object-oriented design patterns such as Singleton, Data Access Object (DAO), and separation of concerns between business logic and persistence layers.
-* Security Mindset: Informed by secure coding principles from CS-405 (Secure Coding) How These Artifacts Fit Togetherand IT-380 (Cybersecurity and Information Assurance), I treat security as an architectural requirement rather than an afterthought. Defensive input validation, strict domain invariants, immutability, thread synchronization, database-level constraints, and parameterized SQL queries mitigate common attack vectors, including SQL injection, race conditions, and unauthorized state corruption.
+* Security Mindset: Informed by secure coding principles from CS-405 (Secure Coding) and IT-380 (Cybersecurity and Information Assurance), I treat security as an architectural requirement rather than an afterthought. Defensive input validation, strict domain invariants, immutability, thread synchronization, database-level constraints, and parameterized SQL queries mitigate common attack vectors, including SQL injection, race conditions, and unauthorized state corruption.
 
 How These Artifacts Fit Together
 The three enhancements presented in this ePortfolio follow a cohesive engineering progression on a single flagship application, The Gaming Room:
@@ -35,7 +35,7 @@ Code Review Video (Milestone One)
 
 Before implementing code modifications, I conducted a structured code review of The Gaming Room baseline codebase to evaluate existing functionality, expose concurrency and security flaws, and outline the enhancement roadmap across all five course outcomes:
 
-([Watch the CS-499 Milestone One Code Review Video on YouTube](https://www.youtube.com/watch?v=n9wogzfiR7k))
+* **([Watch the CS-499 Milestone One Code Review Video on YouTube](https://www.youtube.com/watch?v=n9wogzfiR7k))**
 
 Enhancement One: Software Design and Engineering
 
@@ -50,6 +50,9 @@ Justification of Enhancements and Skills Demonstrated
 * Interactive CLI & Graceful Error Recovery (ProgramDriver.java): Replaced the hard-coded test driver with a menu-driven console interface using Scanner and structured try/catch error boundaries to handle invalid input and missing records without application crashes.
 
 Reflection on the Enhancement Process
+
+Transforming an academic prototype into resilient software reinforced the importance of defensive programming at architectural boundaries. Synchronizing state updates while returning unmodifiable collection snapshots resolved concurrency and encapsulation vulnerabilities without complicating the public API. Building an interactive CLI also required anticipating edge cases—such as blank strings, case-insensitive naming collisions, and orphaned records—strengthening validation discipline between UI and domain layers.
+
 * Outcome 3: Evaluated concurrency overhead versus thread safety using double-checked locking (volatile) and AtomicLong.
 * Outcome 4: Applied industry-standard Java practices including immutability (private final), defensive copying, and structured exception boundaries.
 * Outcome 5: Mitigated state corruption, race conditions, and malformed input exploits through strict validation and domain invariants.
@@ -58,9 +61,9 @@ Enhancement Two: Algorithms and Data Structures
 
 Artifact Description
 * Constant-Time Lookups via Dual Hash Maps: Replaced ArrayList collections with paired hash map indexes (ConcurrentHashMap<Long, Game> and ConcurrentHashMap<String, Game> in GameService, with corresponding HashMap pairs in Game and Team). Normalizing string keys to lowercase on insertion reduces duplicate checks and lookups by ID or name from O(n) to O(1) average time complexity.
-* Recursive Merge Sort for Game and Team Standings: Implemented custom recursive Merge Sort methods in GameService (getGamesSortedByName()) and Game (getTeamsSortedByTotalScore()), guaranteeing \(O(n \log n)\) time complexity in best, average, and worst cases without mutating underlying maps.
-* In-Place Quick Sort for Player Leaderboards: Implemented a custom Quick Sort algorithm in Team (getPlayersSortedByScore()) that ranks players from highest to lowest score with alphabetical tie-breaking in \(O(n \log n)\) average time and \(O(\log n)\) recursive stack space.
-* Iterative Binary Search for Sorted Queries: Implemented binarySearchGameByName() in GameService on sorted game snapshots to locate targets in \(O(\log n)\) time.
+* Recursive Merge Sort for Game and Team Standings: Implemented custom recursive Merge Sort methods in GameService (getGamesSortedByName()) and Game (getTeamsSortedByTotalScore()), guaranteeing \(O(n log n)) time complexity in best, average, and worst cases without mutating underlying maps.
+* In-Place Quick Sort for Player Leaderboards: Implemented a custom Quick Sort algorithm in Team (getPlayersSortedByScore()) that ranks players from highest to lowest score with alphabetical tie-breaking in \O(n log n)\) average time and \O(log n)) recursive stack space.
+* Iterative Binary Search for Sorted Queries: Implemented binarySearchGameByName() in GameService on sorted game snapshots to locate targets in \(O(log n)) time.
 * Space-Time Trade-Off Analysis: Maintaining dual hash map indexes doubles pointer memory overhead relative to a single list, and Merge Sort uses O(n) auxiliary memory for temporary sublists. This deliberate memory investment eliminates O(n) lookup bottlenecks and delivers predictable sorting performance as active sessions scale.
 
 Reflection on the Enhancement Process
