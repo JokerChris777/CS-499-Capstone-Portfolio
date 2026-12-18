@@ -43,7 +43,7 @@ Artifact Description
 
 For Category One (Software Design and Engineering), I selected The Gaming Room, a multiplayer game management application in Java originally created in CS-230: Operating Platforms. The baseline codebase demonstrated basic object-oriented inheritance (Entity, Game, Team, and Player) and a lazy-initialized Singleton service (GameService) tested via hard-coded statements in ProgramDriver, but lacked thread safety, defensive encapsulation, input validation, domain invariants, and an interactive user interface.
 
-Justification of Enhancements and Skills Demonstrated
+### Justification of Enhancements and Skills Demonstrated
 * Thread-Safe Singleton & Lock-Free ID Generation (GameService.java): Refactored GameService to use double-checked locking with a volatile instance reference and replaced primitive counters with java.util.concurrent.atomic.AtomicLong (nextGameId, nextTeamId, nextPlayerId), eliminating race conditions and ConcurrentModificationException risks under concurrent access.
 * Defensive Encapsulation & Immutability (Entity.java, Game.java, Team.java): Declared id and name as private final within Entity and wrapped internal collection getters in Collections.unmodifiableList(), preventing external callers from mutating internal state or bypassing domain validation.
 * Input Validation, Normalization & Domain Invariants (Entity.java, Game.java, Team.java, Player.java): Enforced positive IDs, non-null/non-blank strings normalized via .trim(), case-insensitive duplicate prevention (equalsIgnoreCase), and score invariants (addScore(int points)) that throw an IllegalArgumentException if a score update would yield a negative balance.
