@@ -30,3 +30,10 @@ The three enhancements presented in this ePortfolio follow a cohesive engineerin
 3. Databases (Milestone Four) integrates persistent SQLite 3 relational storage via a modular JDBC DAO layer, ensuring that game sessions, teams, and player scores persist securely across application lifecycles.
 
 Together, these artifacts demonstrate end-to-end ownership of an application's architecture, runtime efficiency, data persistence, and security posture.
+
+Code Review Video (Milestone One)
+
+Before implementing code modifications, I conducted a structured code review of The Gaming Room baseline codebase to evaluate existing functionality, expose concurrency and security flaws, and outline the enhancement roadmap across all five course outcomes:
+
+[Watch the CS-499 Milestone One Code Review Video on YouTube](https://youtu.be)
+
