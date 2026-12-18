@@ -61,3 +61,33 @@ Artifact Description
 * Recursive Merge Sort for Game and Team Standings: Implemented custom recursive Merge Sort methods in GameService (getGamesSortedByName()) and Game (getTeamsSortedByTotalScore()), guaranteeing \(O(n \log n)\) time complexity in best, average, and worst cases without mutating underlying maps.
 * In-Place Quick Sort for Player Leaderboards: Implemented a custom Quick Sort algorithm in Team (getPlayersSortedByScore()) that ranks players from highest to lowest score with alphabetical tie-breaking in \(O(n \log n)\) average time and \(O(\log n)\) recursive stack space.
 * Iterative Binary Search for Sorted Queries: Implemented binarySearchGameByName() in GameService on sorted game snapshots to locate targets in \(O(\log n)\) time.
+* Space-Time Trade-Off Analysis: Maintaining dual hash map indexes doubles pointer memory overhead relative to a single list, and Merge Sort uses O(n) auxiliary memory for temporary sublists. This deliberate memory investment eliminates O(n) lookup bottlenecks and delivers predictable sorting performance as active sessions scale.
+
+Reflection on the Enhancement Process
+Refactoring GameService demonstrated how data structure selection governs application scalability. Maintaining strict synchronization between the numeric ID map and normalized name map required atomic validation and dual insertion inside synchronized creation methods, while preserving trimmed original capitalization inside each immutable Entity. Writing Merge Sort and Quick Sort from scratch deepened my mastery of recursion depth, base-case termination, and multi-criteria tie-breaking.
+
+Course Outcomes Addressed
+* Outcome 3: Reduced lookup complexity from O(n) to O(1) and implemented \(O(n \log n)\) sorting and \(O(\log n)\) searching algorithms with explicit space-time trade-off analysis.
+* Outcome 4: Combined ConcurrentHashMap and AtomicLong utilities with unmodifiable snapshot returns to guarantee thread-safe algorithmic operations.
+* Outcome 5: Validated null/blank inputs prior to key hashing and enforced score invariants to prevent data corruption.
+
+Enhancement Three: Databases
+
+Artifact Description
+For Category Three (Databases), I extended The Gaming Room with persistent relational database storage so active game sessions, teams, and player profiles persist across application restarts. In the original CS-230 prototype, all entities resided strictly in volatile memory lists, resulting in complete state loss upon program termination.
+
+Justification of Enhancements and Skills Demonstrated
+* Persistent 3NF Relational Schema (DatabaseHelper.java, schema.sql): Designed and integrated an embedded SQLite 3 relational database organizing games, teams, and players into Third Normal Form (3NF) tables with AUTOINCREMENT primary keys, ON DELETE CASCADE foreign key constraints (PRAGMA foreign_keys = ON), CHECK constraints enforcing non-negative player scores, and composite UNIQUE constraints to guarantee referential integrity.
+* Data Access Object (DAO) Architecture (GameDAO.java, TeamDAO.java, PlayerDAO.java): Decoupled database persistence from core domain logic using the Java Database Connectivity (JDBC) API (sqlite-jdbc-3.55.0.0.jar), implementing full CRUD operations across all entities while hydrating the GameService Singleton's in-memory cache on startup.
+* Query Security, Indexing & Automated Verification (DatabaseTest.java): Replaced dynamically string-concatenated SQL with parameterized PreparedStatement queries (? placeholders) to eliminate SQL injection vulnerabilities. Added B-tree indexes across frequently queried lookup and foreign key columns (idx_games_name, idx_teams_game_id, idx_teams_name, idx_players_team_id, and idx_players_score) to accelerate queries and leaderboard sorting, and built DatabaseTest.java alongside ProgramDriver.java to verify Create, Read, Update, Cascade Delete, and cross-session persistence.
+
+Reflection on the Enhancement Process
+Integrating a relational database into The Gaming Room reinforced clean architectural separation between object-oriented domain models and persistence layers. Coordinating uniqueness constraints and error handling across both the Java service layer and the SQLite engine required catching SQLException errors gracefully without crashing the service layer, enforcing safe resource cleanup via try-with-resources, and verifying edge cases through automated persistence tests.
+
+Course Outcomes Addressed
+* Outcome 4: Implemented a normalized 3NF SQLite relational schema, modular JDBC DAO layer, database indexing, and automated CRUD persistence verification tests.
+* Outcome 5: Eliminated SQL injection and adversarial data corruption risks using parameterized PreparedStatement queries, database-level UNIQUE and CHECK constraints, and try-with-resources connection management.
+
+Source Code Repository
+* Original Baseline Code (artifacts/original) — Unmodified CS-230 Java files prior to capstone enhancements.
+* Enhanced Capstone Code (artifacts/enhanced) — Refactored Java and SQLite codebase incorporating all three milestone enhancements.
