@@ -60,14 +60,17 @@ Transforming an academic prototype into resilient software reinforced the import
 
 Enhancement Two: Algorithms and Data Structures
 
-Artifact Description
+### Artifact Description
+For Category Two (Algorithms and Data Structures), I refactored *The Gaming Room* (`GameService`, `Game`, and `Team`) to eliminate linear performance bottlenecks in entity storage, retrieval, and leaderboard ranking. In the CS-230 baseline and Milestone Two version, entities were stored in standard `ArrayList` collections, requiring O(n) linear scans for every lookup or duplicate check.
+
+### Justification of Enhancements and Skills Demonstrated
 * Constant-Time Lookups via Dual Hash Maps: Replaced ArrayList collections with paired hash map indexes (ConcurrentHashMap<Long, Game> and ConcurrentHashMap<String, Game> in GameService, with corresponding HashMap pairs in Game and Team). Normalizing string keys to lowercase on insertion reduces duplicate checks and lookups by ID or name from O(n) to O(1) average time complexity.
 * Recursive Merge Sort for Game and Team Standings: Implemented custom recursive Merge Sort methods in GameService (getGamesSortedByName()) and Game (getTeamsSortedByTotalScore()), guaranteeing \(O(n log n)) time complexity in best, average, and worst cases without mutating underlying maps.
 * In-Place Quick Sort for Player Leaderboards: Implemented a custom Quick Sort algorithm in Team (getPlayersSortedByScore()) that ranks players from highest to lowest score with alphabetical tie-breaking in \O(n log n)\) average time and \O(log n)) recursive stack space.
 * Iterative Binary Search for Sorted Queries: Implemented binarySearchGameByName() in GameService on sorted game snapshots to locate targets in \(O(log n)) time.
 * Space-Time Trade-Off Analysis: Maintaining dual hash map indexes doubles pointer memory overhead relative to a single list, and Merge Sort uses O(n) auxiliary memory for temporary sublists. This deliberate memory investment eliminates O(n) lookup bottlenecks and delivers predictable sorting performance as active sessions scale.
 
-Reflection on the Enhancement Process
+### Reflection on the Enhancement Process
 Refactoring GameService demonstrated how data structure selection governs application scalability. Maintaining strict synchronization between the numeric ID map and normalized name map required atomic validation and dual insertion inside synchronized creation methods, while preserving trimmed original capitalization inside each immutable Entity. Writing Merge Sort and Quick Sort from scratch deepened my mastery of recursion depth, base-case termination, and multi-criteria tie-breaking.
 
 ### Course Outcomes Addressed
@@ -80,7 +83,7 @@ Enhancement Three: Databases
 Artifact Description
 For Category Three (Databases), I extended The Gaming Room with persistent relational database storage so active game sessions, teams, and player profiles persist across application restarts. In the original CS-230 prototype, all entities resided strictly in volatile memory lists, resulting in complete state loss upon program termination.
 
-Justification of Enhancements and Skills Demonstrated
+### Justification of Enhancements and Skills Demonstrated
 * Persistent 3NF Relational Schema (DatabaseHelper.java, schema.sql): Designed and integrated an embedded SQLite 3 relational database organizing games, teams, and players into Third Normal Form (3NF) tables with AUTOINCREMENT primary keys, ON DELETE CASCADE foreign key constraints (PRAGMA foreign_keys = ON), CHECK constraints enforcing non-negative player scores, and composite UNIQUE constraints to guarantee referential integrity.
 * Data Access Object (DAO) Architecture (GameDAO.java, TeamDAO.java, PlayerDAO.java): Decoupled database persistence from core domain logic using the Java Database Connectivity (JDBC) API (sqlite-jdbc-3.55.0.0.jar), implementing full CRUD operations across all entities while hydrating the GameService Singleton's in-memory cache on startup.
 * Query Security, Indexing & Automated Verification (DatabaseTest.java): Replaced dynamically string-concatenated SQL with parameterized PreparedStatement queries (? placeholders) to eliminate SQL injection vulnerabilities. Added B-tree indexes across frequently queried lookup and foreign key columns (idx_games_name, idx_teams_game_id, idx_teams_name, idx_players_team_id, and idx_players_score) to accelerate queries and leaderboard sorting, and built DatabaseTest.java alongside ProgramDriver.java to verify Create, Read, Update, Cascade Delete, and cross-session persistence.
