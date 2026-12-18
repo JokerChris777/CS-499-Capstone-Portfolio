@@ -71,14 +71,14 @@ For Category Two (Algorithms and Data Structures), I refactored *The Gaming Room
 * Constant-Time Lookups via Dual Hash Maps: Replaced ArrayList collections with paired hash map indexes (ConcurrentHashMap<Long, Game> and ConcurrentHashMap<String, Game> in GameService, with corresponding HashMap pairs in Game and Team). Normalizing string keys to lowercase on insertion reduces duplicate checks and lookups by ID or name from O(n) to O(1) average time complexity.
 * Recursive Merge Sort for Game and Team Standings: Implemented custom recursive Merge Sort methods in GameService (getGamesSortedByName()) and Game (getTeamsSortedByTotalScore()), guaranteeing \(O(n log n)) time complexity in best, average, and worst cases without mutating underlying maps.
 * In-Place Quick Sort for Player Leaderboards: Implemented a custom Quick Sort algorithm in Team (getPlayersSortedByScore()) that ranks players from highest to lowest score with alphabetical tie-breaking in \O(n log n)\) average time and \O(log n)) recursive stack space.
-* Iterative Binary Search for Sorted Queries: Implemented binarySearchGameByName() in GameService on sorted game snapshots to locate targets in \(O(log n)) time.
+* Iterative Binary Search for Sorted Queries: Implemented binarySearchGameByName() in GameService on sorted game snapshots to locate targets in O(log n) time.
 * Space-Time Trade-Off Analysis: Maintaining dual hash map indexes doubles pointer memory overhead relative to a single list, and Merge Sort uses O(n) auxiliary memory for temporary sublists. This deliberate memory investment eliminates O(n) lookup bottlenecks and delivers predictable sorting performance as active sessions scale.
 
 ### Reflection on the Enhancement Process
 Refactoring GameService demonstrated how data structure selection governs application scalability. Maintaining strict synchronization between the numeric ID map and normalized name map required atomic validation and dual insertion inside synchronized creation methods, while preserving trimmed original capitalization inside each immutable Entity. Writing Merge Sort and Quick Sort from scratch deepened my mastery of recursion depth, base-case termination, and multi-criteria tie-breaking.
 
 ### Course Outcomes Addressed
-* Outcome 3: Reduced lookup complexity from O(n) to O(1) and implemented \(O(n \log n)\) sorting and \(O(\log n)\) searching algorithms with explicit space-time trade-off analysis.
+* Outcome 3: Reduced lookup complexity from O(n) to O(1) and implemented O(n log n) sorting and O(log n) searching algorithms with explicit space-time trade-off analysis.
 * Outcome 4: Combined ConcurrentHashMap and AtomicLong utilities with unmodifiable snapshot returns to guarantee thread-safe algorithmic operations.
 * Outcome 5: Validated null/blank inputs prior to key hashing and enforced score invariants to prevent data corruption.
 
