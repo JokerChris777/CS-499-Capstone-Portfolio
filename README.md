@@ -35,13 +35,13 @@ The three enhancements presented in this ePortfolio follow a cohesive engineerin
 
 Together, these artifacts demonstrate end-to-end ownership of an application's architecture, runtime efficiency, data persistence, and security posture.
 
-Code Review Video (Milestone One)
+### Code Review Video (Milestone One)
 
 Before implementing code modifications, I conducted a structured code review of The Gaming Room baseline codebase to evaluate existing functionality, expose concurrency and security flaws, and outline the enhancement roadmap across all five course outcomes:
 
 * **[Watch the CS-499 Milestone One Code Review Video on YouTube](https://www.youtube.com/watch?v=n9wogzfiR7k)**
 
-Enhancement One: Software Design and Engineering
+### Enhancement One: Software Design and Engineering
 
 Artifact Description
 
@@ -62,7 +62,7 @@ Transforming an academic prototype into resilient software reinforced the import
 * Outcome 4: Applied industry-standard Java practices including immutability (private final), defensive copying, and structured exception boundaries.
 * Outcome 5: Mitigated state corruption, race conditions, and malformed input exploits through strict validation and domain invariants.
 
-Enhancement Two: Algorithms and Data Structures
+### Enhancement Two: Algorithms and Data Structures
 
 ### Artifact Description
 For Category Two (Algorithms and Data Structures), I refactored *The Gaming Room* (`GameService`, `Game`, and `Team`) to eliminate linear performance bottlenecks in entity storage, retrieval, and leaderboard ranking. In the CS-230 baseline and Milestone Two version, entities were stored in standard `ArrayList` collections, requiring O(n) linear scans for every lookup or duplicate check.
@@ -82,7 +82,7 @@ Refactoring GameService demonstrated how data structure selection governs applic
 * Outcome 4: Combined ConcurrentHashMap and AtomicLong utilities with unmodifiable snapshot returns to guarantee thread-safe algorithmic operations.
 * Outcome 5: Validated null/blank inputs prior to key hashing and enforced score invariants to prevent data corruption.
 
-Enhancement Three: Databases
+### Enhancement Three: Databases
 
 Artifact Description
 For Category Three (Databases), I extended The Gaming Room with persistent relational database storage so active game sessions, teams, and player profiles persist across application restarts. In the original CS-230 prototype, all entities lived strictly in volatile memory lists, resulting in complete state loss when the program terminated.
