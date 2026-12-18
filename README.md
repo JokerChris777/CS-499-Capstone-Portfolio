@@ -2,6 +2,8 @@ CS-499 Computer Science Capstone ePortfolio
 
 Christopher Passerini | Bachelor of Science in Computer Science | Southern New Hampshire University
 
+---
+
 ## Navigation
 * [Professional Self-Assessment](#professional-self-assessment)
 * [Code Review Video (Milestone One)](#code-review-video-milestone-one)
@@ -9,6 +11,8 @@ Christopher Passerini | Bachelor of Science in Computer Science | Southern New H
 * [Enhancement Two: Algorithms & Data Structures](#enhancement-two-algorithms-and-data-structures)
 * [Enhancement Three: Databases](#enhancement-three-databases)
 * [Source Code Repository](#source-code-repository)
+
+---
 
 ### Professional Self-Assessment
 
