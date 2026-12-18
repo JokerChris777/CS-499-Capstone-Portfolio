@@ -10,11 +10,11 @@ Christopher Passerini | Bachelor of Science in Computer Science | Southern New H
 * [Enhancement Three: Databases](#enhancement-three-databases)
 * [Source Code Repository](#source-code-repository)
 
-Professional Self-Assessment
+### Professional Self-Assessment
 
 Program Journey & Career Positioning
 
-Completing the Bachelor of Science in Computer Science program at Southern New Hampshire University and developing this capstone ePortfolio have transformed my engineering approach from solving isolated programming exercises to architecting resilient, scalable, and secure software systems. Across my coursework, I cultivated a disciplined software development lifecycle mindset—evaluating architectural trade-offs, enforcing defensive programming boundaries, and communicating technical decisions clearly to both engineering peers and non-technical stakeholders. Positioning myself for a career in backend software engineering and application security, this ePortfolio demonstrates my ability to modernize legacy codebases, optimize algorithmic performance, and design persistent, secure data architectures.
+Completing the Bachelor of Science in Computer Science program at Southern New Hampshire University and developing this capstone ePortfolio have transformed my engineering approach from solving isolated programming exercises to architecting resilient, scalable, and secure software systems. Across my coursework, I cultivated a disciplined software development lifecycle mindset—evaluating architectural trade-offs, enforcing defensive programming boundaries, and communicating technical decisions clearly to both engineering peers and non-technical stakeholders. Positioning myself for a career in backend software engineering and application security, I use this ePortfolio to demonstrate my ability to modernize legacy codebases, optimize algorithmic performance, and design persistent, secure data architectures.
 
 Core Competencies Across the Computer Science Program
 * Collaborating in a Team Environment: Throughout courses such as CS-250 (Software Development Lifecycle) and CS-320 (Software Testing, Automation, and Quality Assurance), I practiced Agile sprint planning, peer code reviews, and automated JUnit test verification. Structuring codebases with clear modular boundaries and thorough documentation ensures that teammates can review, extend, and maintain shared repositories without introducing regressions.
@@ -81,7 +81,7 @@ Refactoring GameService demonstrated how data structure selection governs applic
 Enhancement Three: Databases
 
 Artifact Description
-For Category Three (Databases), I extended The Gaming Room with persistent relational database storage so active game sessions, teams, and player profiles persist across application restarts. In the original CS-230 prototype, all entities resided strictly in volatile memory lists, resulting in complete state loss upon program termination.
+For Category Three (Databases), I extended The Gaming Room with persistent relational database storage so active game sessions, teams, and player profiles persist across application restarts. In the original CS-230 prototype, all entities lived strictly in volatile memory lists, resulting in complete state loss when the program terminated.
 
 ### Justification of Enhancements and Skills Demonstrated
 * Persistent 3NF Relational Schema (DatabaseHelper.java, schema.sql): Designed and integrated an embedded SQLite 3 relational database organizing games, teams, and players into Third Normal Form (3NF) tables with AUTOINCREMENT primary keys, ON DELETE CASCADE foreign key constraints (PRAGMA foreign_keys = ON), CHECK constraints enforcing non-negative player scores, and composite UNIQUE constraints to guarantee referential integrity.
@@ -95,6 +95,6 @@ Integrating a relational database into The Gaming Room reinforced clean architec
 * Outcome 4: Implemented a normalized 3NF SQLite relational schema, modular JDBC DAO layer, database indexing, and automated CRUD persistence verification tests.
 * Outcome 5: Eliminated SQL injection and adversarial data corruption risks using parameterized PreparedStatement queries, database-level UNIQUE and CHECK constraints, and try-with-resources connection management.
 
-Source Code Repository
-* Original Baseline Code (artifacts/original) — Unmodified CS-230 Java files prior to capstone enhancements.
-* Enhanced Capstone Code (artifacts/enhanced) — Refactored Java and SQLite codebase incorporating all three milestone enhancements.
+### Source Code Repository
+* **[Original Baseline Code (`Artifacts`)](./Artifacts)** — Unmodified CS-230 Java files prior to capstone enhancements.
+* **[Enhanced Capstone Code (`Enhanced`)](./Enhanced)** — Refactored Java and SQLite codebase incorporating all three milestone enhancements.
