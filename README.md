@@ -37,3 +37,27 @@ Before implementing code modifications, I conducted a structured code review of 
 
 ([Watch the CS-499 Milestone One Code Review Video on YouTube](https://www.youtube.com/watch?v=n9wogzfiR7k))
 
+Enhancement One: Software Design and Engineering
+
+Artifact Description
+
+For Category One (Software Design and Engineering), I selected The Gaming Room, a multiplayer game management application in Java originally created in CS-230: Operating Platforms. The baseline codebase demonstrated basic object-oriented inheritance (Entity, Game, Team, and Player) and a lazy-initialized Singleton service (GameService) tested via hard-coded statements in ProgramDriver, but lacked thread safety, defensive encapsulation, input validation, domain invariants, and an interactive user interface.
+
+Justification of Enhancements and Skills Demonstrated
+* Thread-Safe Singleton & Lock-Free ID Generation (GameService.java): Refactored GameService to use double-checked locking with a volatile instance reference and replaced primitive counters with java.util.concurrent.atomic.AtomicLong (nextGameId, nextTeamId, nextPlayerId), eliminating race conditions and ConcurrentModificationException risks under concurrent access.
+* Defensive Encapsulation & Immutability (Entity.java, Game.java, Team.java): Declared id and name as private final within Entity and wrapped internal collection getters in Collections.unmodifiableList(), preventing external callers from mutating internal state or bypassing domain validation.
+* Input Validation, Normalization & Domain Invariants (Entity.java, Game.java, Team.java, Player.java): Enforced positive IDs, non-null/non-blank strings normalized via .trim(), case-insensitive duplicate prevention (equalsIgnoreCase), and score invariants (addScore(int points)) that throw an IllegalArgumentException if a score update would yield a negative balance.
+* Interactive CLI & Graceful Error Recovery (ProgramDriver.java): Replaced the hard-coded test driver with a menu-driven console interface using Scanner and structured try/catch error boundaries to handle invalid input and missing records without application crashes.
+
+Reflection on the Enhancement Process
+* Outcome 3: Evaluated concurrency overhead versus thread safety using double-checked locking (volatile) and AtomicLong.
+* Outcome 4: Applied industry-standard Java practices including immutability (private final), defensive copying, and structured exception boundaries.
+* Outcome 5: Mitigated state corruption, race conditions, and malformed input exploits through strict validation and domain invariants.
+
+Enhancement Two: Algorithms and Data Structures
+
+Artifact Description
+* Constant-Time Lookups via Dual Hash Maps: Replaced ArrayList collections with paired hash map indexes (ConcurrentHashMap<Long, Game> and ConcurrentHashMap<String, Game> in GameService, with corresponding HashMap pairs in Game and Team). Normalizing string keys to lowercase on insertion reduces duplicate checks and lookups by ID or name from O(n) to O(1) average time complexity.
+* Recursive Merge Sort for Game and Team Standings: Implemented custom recursive Merge Sort methods in GameService (getGamesSortedByName()) and Game (getTeamsSortedByTotalScore()), guaranteeing \(O(n \log n)\) time complexity in best, average, and worst cases without mutating underlying maps.
+* In-Place Quick Sort for Player Leaderboards: Implemented a custom Quick Sort algorithm in Team (getPlayersSortedByScore()) that ranks players from highest to lowest score with alphabetical tie-breaking in \(O(n \log n)\) average time and \(O(\log n)\) recursive stack space.
+* Iterative Binary Search for Sorted Queries: Implemented binarySearchGameByName() in GameService on sorted game snapshots to locate targets in \(O(\log n)\) time.
