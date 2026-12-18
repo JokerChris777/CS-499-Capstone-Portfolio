@@ -53,6 +53,7 @@ Reflection on the Enhancement Process
 
 Transforming an academic prototype into resilient software reinforced the importance of defensive programming at architectural boundaries. Synchronizing state updates while returning unmodifiable collection snapshots resolved concurrency and encapsulation vulnerabilities without complicating the public API. Building an interactive CLI also required anticipating edge cases—such as blank strings, case-insensitive naming collisions, and orphaned records—strengthening validation discipline between UI and domain layers.
 
+### Course Outcomes Addressed
 * Outcome 3: Evaluated concurrency overhead versus thread safety using double-checked locking (volatile) and AtomicLong.
 * Outcome 4: Applied industry-standard Java practices including immutability (private final), defensive copying, and structured exception boundaries.
 * Outcome 5: Mitigated state corruption, race conditions, and malformed input exploits through strict validation and domain invariants.
@@ -69,7 +70,7 @@ Artifact Description
 Reflection on the Enhancement Process
 Refactoring GameService demonstrated how data structure selection governs application scalability. Maintaining strict synchronization between the numeric ID map and normalized name map required atomic validation and dual insertion inside synchronized creation methods, while preserving trimmed original capitalization inside each immutable Entity. Writing Merge Sort and Quick Sort from scratch deepened my mastery of recursion depth, base-case termination, and multi-criteria tie-breaking.
 
-Course Outcomes Addressed
+### Course Outcomes Addressed
 * Outcome 3: Reduced lookup complexity from O(n) to O(1) and implemented \(O(n \log n)\) sorting and \(O(\log n)\) searching algorithms with explicit space-time trade-off analysis.
 * Outcome 4: Combined ConcurrentHashMap and AtomicLong utilities with unmodifiable snapshot returns to guarantee thread-safe algorithmic operations.
 * Outcome 5: Validated null/blank inputs prior to key hashing and enforced score invariants to prevent data corruption.
@@ -87,7 +88,7 @@ Justification of Enhancements and Skills Demonstrated
 Reflection on the Enhancement Process
 Integrating a relational database into The Gaming Room reinforced clean architectural separation between object-oriented domain models and persistence layers. Coordinating uniqueness constraints and error handling across both the Java service layer and the SQLite engine required catching SQLException errors gracefully without crashing the service layer, enforcing safe resource cleanup via try-with-resources, and verifying edge cases through automated persistence tests.
 
-Course Outcomes Addressed
+### Course Outcomes Addressed
 * Outcome 4: Implemented a normalized 3NF SQLite relational schema, modular JDBC DAO layer, database indexing, and automated CRUD persistence verification tests.
 * Outcome 5: Eliminated SQL injection and adversarial data corruption risks using parameterized PreparedStatement queries, database-level UNIQUE and CHECK constraints, and try-with-resources connection management.
 
